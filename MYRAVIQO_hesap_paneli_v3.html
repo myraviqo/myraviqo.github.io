@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MYRAVIQO | Kontrol Paneli</title>
+<style>
+:root{--bg:#070c16;--side:#0b1422;--card:#101c2d;--line:#20344c;--cyan:#43e6dc;--blue:#438dff;--text:#edf5ff;--muted:#91a4bd}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif}
+.layout{min-height:100vh;display:grid;grid-template-columns:245px 1fr}
+aside{background:linear-gradient(180deg,#0c1727,#09111e);border-right:1px solid var(--line);padding:26px 17px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:11px;padding:0 10px 32px;font-weight:800;letter-spacing:2.5px}.symbol{width:31px;height:31px;border:2px solid var(--cyan);border-radius:50%;position:relative;box-shadow:0 0 16px #43e6dc44}.symbol:before{content:"";position:absolute;inset:4px -4px;border:2px solid var(--blue);border-radius:50%;transform:rotate(45deg)}.symbol:after{content:"";position:absolute;width:6px;height:6px;background:#fff;border-radius:50%;left:10px;top:10px;box-shadow:0 0 10px var(--cyan)}
+.navlabel{font-size:10px;letter-spacing:2px;color:#657c98;padding:0 12px;margin:10px 0}.nav a{display:flex;gap:12px;align-items:center;padding:12px;border-radius:9px;color:#a9bbd0;text-decoration:none;font-size:13px;margin:4px 0}.nav a.active,.nav a:hover{background:#172b42;color:#fff}.nav a.active{box-shadow:inset 2px 0 var(--cyan)}.ico{width:20px;text-align:center;color:var(--cyan);font-size:16px}.sidebottom{margin-top:auto;border-top:1px solid var(--line);padding:18px 10px 0;color:var(--muted);font-size:11px;line-height:1.6}
+main{padding:30px 4.2%;max-width:1500px;width:100%;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:38px}.crumb{font-size:12px;color:var(--muted)}.user{display:flex;align-items:center;gap:11px;font-size:13px}.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#43e6dc,#438dff);color:#06111e;font-weight:800}
+.welcome{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:3px}.welcome h1{font-size:clamp(27px,4vw,38px);margin:10px 0 8px}.welcome p{color:var(--muted);margin:0;font-size:14px}.date{color:var(--muted);font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:25px}.stat,.panel,.quick{background:linear-gradient(145deg,#122137,#0d1726);border:1px solid var(--line);border-radius:15px}.stat{padding:20px}.stathead{font-size:12px;color:var(--muted);display:flex;justify-content:space-between}.statnum{font-size:25px;font-weight:750;margin:13px 0 5px}.statfoot{font-size:11px;color:#7e94ae}.glow{color:var(--cyan)}
+.sectiontitle{font-size:17px;margin:30px 0 15px}.quickgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.quick{padding:22px;min-height:175px;transition:.2s}.quick:hover{border-color:#3d91b2;transform:translateY(-2px)}.quickicon{width:39px;height:39px;border-radius:11px;background:#17334a;display:grid;place-items:center;color:var(--cyan);font-size:20px;margin-bottom:17px}.quick h3{font-size:15px;margin:0 0 8px}.quick p{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 15px}.action{color:var(--cyan);font-size:12px;text-decoration:none}
+.bottomgrid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:20px}.panel{padding:22px}.panel h3{font-size:15px;margin:0 0 16px}.empty{border:1px dashed #2a405a;border-radius:10px;padding:25px;text-align:center;color:var(--muted);font-size:12px;line-height:1.7}.status{display:flex;align-items:center;gap:9px;color:#a9bbd0;font-size:12px;margin:13px 0}.status i{width:7px;height:7px;background:#39d9a3;border-radius:50%;box-shadow:0 0 9px #39d9a3}
+.logout{border:1px solid #29415d;background:#101c2d;color:#b9ccdf;border-radius:9px;padding:9px 12px;font-size:12px;cursor:pointer}.logout:hover{border-color:var(--cyan);color:white}.topuser{display:flex;align-items:center;gap:12px}
+footer{text-align:center;color:#536983;font-size:10px;padding:35px 0 10px;letter-spacing:1px}
+@media(max-width:850px){.layout{grid-template-columns:75px 1fr}aside{padding:22px 10px}.brand{padding:0 10px 30px}.brand span:last-child,.navlabel,.nav a .label,.sidebottom{display:none}.nav a{justify-content:center;padding:13px}.stats,.quickgrid{grid-template-columns:1fr 1fr}.bottomgrid{grid-template-columns:1fr}}
+@media(max-width:560px){main{padding:22px 16px}.welcome{align-items:start;flex-direction:column}.date{display:none}.stats,.quickgrid{grid-template-columns:1fr}.topbar{margin-bottom:28px}.user .username{display:none}.stat{padding:17px}}
+</style></head>
+<body>
+<div class="layout">
+<aside>
+ <div class="brand"><svg width="34" height="34" viewBox="0 0 120 120" aria-hidden="true" style="filter:drop-shadow(0 0 8px rgba(67,142,255,.55))"><g fill="none" stroke="#43e6dc" stroke-width="5"><ellipse cx="60" cy="60" rx="52" ry="16" transform="rotate(-30 60 60)"/><ellipse cx="60" cy="60" rx="52" ry="16" transform="rotate(30 60 60)"/></g><circle cx="60" cy="60" r="9" fill="#eaffff"/></svg><span>MYRAVIQO</span></div>
+ <div class="navlabel">ÇALIŞMA ALANI</div>
+ <nav class="nav">
+  <a class="active" href="#"><span class="ico">⌂</span><span class="label">Genel Bakış</span></a>
+  <a href="#projects"><span class="ico">▣</span><span class="label">Projelerim</span></a>
+  <a href="#studio"><span class="ico">✧</span><span class="label">AI Studio</span></a>
+  <a href="#tools"><span class="ico">◈</span><span class="label">Araçlar</span></a>
+ </nav>
+ <div class="navlabel" style="margin-top:28px">HESAP</div>
+ <nav class="nav">
+  <a href="#profile"><span class="ico">◎</span><span class="label">Profilim</span></a>
+  <a href="#settings"><span class="ico">⚙</span><span class="label">Ayarlar</span></a>
+ </nav>
+ <div class="sidebottom">MYRAVIQO<br>Intelligence Without Boundaries.</div>
+</aside>
+<main>
+ <div class="topbar"><div class="crumb">Çalışma Alanı&nbsp; / &nbsp;Genel Bakış</div><div class="topuser"><div class="user"><div class="avatar" id="avatar">M</div><span class="username" id="username">Hesap yükleniyor…</span></div><button class="logout" id="logoutButton" type="button">Çıkış yap</button></div></div>
+ <section class="welcome"><div><div class="eyebrow">KİŞİSEL KONTROL MERKEZİ</div><h1 id="welcomeTitle">Hoş geldin! 👋</h1><p>Yaratıcılığını serbest bırak. Bir sonraki fikrin burada başlayabilir.</p></div><div class="date">MYRAVIQO WORKSPACE</div></section>
+ <section class="stats">
+  <div class="stat"><div class="stathead">Toplam Proje <span class="glow">▣</span></div><div class="statnum">0</div><div class="statfoot">Henüz proje oluşturulmadı</div></div>
+  <div class="stat"><div class="stathead">Üretimler <span class="glow">✧</span></div><div class="statnum">0</div><div class="statfoot">Üretim geçmişin burada görünecek</div></div>
+  <div class="stat"><div class="stathead">Hesap Durumu <span class="glow">◉</span></div><div class="statnum" style="font-size:21px">Aktif</div><div class="statfoot" id="accountEmail">Oturum doğrulanıyor…</div></div>
+ </section>
+ <h2 class="sectiontitle" id="studio">Hızlı Erişim</h2>
+ <section class="quickgrid">
+  <article class="quick"><div class="quickicon">✧</div><h3>AI Studio</h3><p>Yapay zekâ destekli yaratıcı üretim alanına göz at.</p><a class="action" href="#studio">Yakında kullanılabilir →</a></article>
+  <article class="quick" id="projects"><div class="quickicon">▣</div><h3>Projelerim</h3><p>Fikirlerini ve üzerinde çalıştığın projeleri tek yerde düzenle.</p><a class="action" href="#projects">Proje alanı →</a></article>
+  <article class="quick" id="tools"><div class="quickicon">◈</div><h3>Akıllı Araçlar</h3><p>Üretkenlik araçları için hazırlanan alanı keşfet.</p><a class="action" href="#tools">Araçları keşfet →</a></article>
+ </section>
+ <section class="bottomgrid">
+  <div class="panel"><h3>Son Projeler</h3><div class="empty">Henüz burada gösterilecek bir proje yok.<br>Proje alanı sonraki geliştirme aşamasında etkinleştirilecek.</div></div>
+  <div class="panel" id="profile"><h3>Çalışma Alanı Durumu</h3><div class="status"><i></i> Arayüz başarıyla yüklendi</div><div class="status"><i></i> Mobil uyumlu görünüm hazır</div><div class="status"><i></i> Supabase hesabı doğrulandı</div><div class="status"><i></i> AI üretim bağlantıları sonraki aşamada</div></div>
+ </section>
+ <footer>MYRAVIQO © 2026 · INTELLIGENCE WITHOUT BOUNDARIES</footer>
+</main></div>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const SUPABASE_URL = 'https://hjacpfxhmqyhwmrpfibz.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_birnnFxvNKHXZcpl2TskaA_vOOzwG71';
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const LOGIN_URL = new URL('MYRAVIQO_hesap_paneli_v3_giris.html', window.location.href).href;
+const {data:{session},error}=await supabase.auth.getSession();
+if(error || !session){window.location.replace(LOGIN_URL);}
+else{
+  const user=session.user;
+  const fullName=user.user_metadata?.full_name || user.email?.split('@')[0] || 'Kullanıcı';
+  document.getElementById('username').textContent=fullName;
+  document.getElementById('avatar').textContent=(fullName.trim()[0] || 'M').toLocaleUpperCase('tr-TR');
+  document.getElementById('welcomeTitle').textContent=`Hoş geldin, ${fullName}! 👋`;
+  document.getElementById('accountEmail').textContent=user.email || 'E-posta bilgisi yok';
+}
+document.getElementById('logoutButton').addEventListener('click',async()=>{
+  const button=document.getElementById('logoutButton');
+  button.disabled=true;button.textContent='Çıkış yapılıyor…';
+  const {error:signOutError}=await supabase.auth.signOut();
+  if(signOutError){button.disabled=false;button.textContent='Çıkış yap';alert('Çıkış yapılamadı: '+signOutError.message);return;}
+  window.location.replace(LOGIN_URL);
+});
+supabase.auth.onAuthStateChange((event,newSession)=>{
+  if(event==='SIGNED_OUT' || !newSession) window.location.replace(LOGIN_URL);
+});
+</script>
+</body></html>

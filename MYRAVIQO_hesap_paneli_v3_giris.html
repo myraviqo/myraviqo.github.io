@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MYRAVIQO | Hesap</title>
+<style>
+:root{--bg:#070c16;--panel:#101827;--panel2:#0c1422;--line:#203149;--cyan:#43e6dc;--blue:#438dff;--text:#edf5ff;--muted:#91a2b9}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 75% 15%,#102849 0,transparent 38%),radial-gradient(ellipse at 10% 90%,#10253b 0,transparent 35%),var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif}
+.top{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 7%;border-bottom:1px solid #ffffff12;background:#070c16bb;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:3px}.symbol{width:35px;height:35px;border:2px solid var(--cyan);border-radius:50%;position:relative;box-shadow:0 0 18px #43e6dc55}.symbol:before{content:"";position:absolute;inset:5px -4px;border:2px solid var(--blue);border-radius:50%;transform:rotate(45deg)}.symbol:after{content:"";position:absolute;width:7px;height:7px;background:#fff;border-radius:50%;left:12px;top:12px;box-shadow:0 0 12px var(--cyan)}
+.tag{color:var(--muted);font-size:12px;letter-spacing:2px}
+main{max-width:1120px;margin:0 auto;padding:65px 24px 80px}.intro{text-align:center;margin-bottom:38px}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:4px;text-transform:uppercase}.intro h1{font-size:clamp(30px,5vw,48px);margin:13px 0 10px}.intro p{color:var(--muted);margin:0}
+.shell{display:grid;grid-template-columns:1fr 440px;max-width:930px;margin:auto;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#0b1320dd;box-shadow:0 25px 90px #0008}
+.pitch{padding:48px 42px;background:linear-gradient(145deg,#10253c,#0b1423 65%);display:flex;flex-direction:column;justify-content:space-between;min-height:520px}.pitch h2{font-size:30px;line-height:1.2;margin:15px 0}.pitch p{color:#a9bbd0;line-height:1.7}.feature{display:flex;gap:13px;align-items:center;margin-top:24px;color:#d6e6f7;font-size:14px}.dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.formarea{padding:42px 38px}.tabs{display:flex;gap:8px;padding:5px;background:#080f1a;border:1px solid var(--line);border-radius:12px;margin-bottom:28px}.tabs button{flex:1;border:0;background:transparent;color:var(--muted);padding:12px;border-radius:8px;font-weight:700;cursor:pointer}.tabs button.active{background:#1a2c43;color:white}
+h3{font-size:23px;margin:0 0 8px}.sub{color:var(--muted);font-size:13px;margin:0 0 25px}.field{margin:16px 0}.field label{display:block;font-size:12px;color:#b7c7d9;margin-bottom:8px}.field input{width:100%;padding:14px 15px;background:#080f1a;border:1px solid #263a53;border-radius:10px;color:white;outline:none}.field input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #43e6dc1a}.primary{width:100%;border:0;border-radius:10px;padding:15px;margin-top:12px;background:linear-gradient(100deg,#43e6dc,#438dff);color:#06101c;font-weight:800;font-size:14px;cursor:pointer}.fine{font-size:11px;color:#778ba4;line-height:1.6;margin-top:18px;text-align:center}.hidden{display:none}.notice{margin-top:14px;color:#8fe9f4;font-size:12px;line-height:1.5;min-height:18px}
+@media(max-width:760px){.top{padding:0 20px}.tag{display:none}main{padding:42px 15px}.shell{grid-template-columns:1fr}.pitch{min-height:auto;padding:30px}.pitch .features{display:none}.formarea{padding:30px 24px}.intro p{line-height:1.5}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><svg width="34" height="34" viewBox="0 0 120 120" aria-hidden="true" style="filter:drop-shadow(0 0 8px rgba(67,142,255,.55))"><g fill="none" stroke="#43e6dc" stroke-width="5"><ellipse cx="60" cy="60" rx="52" ry="16" transform="rotate(-30 60 60)"/><ellipse cx="60" cy="60" rx="52" ry="16" transform="rotate(30 60 60)"/></g><circle cx="60" cy="60" r="9" fill="#eaffff"/></svg><span>MYRAVIQO</span></div><div class="tag">INTELLIGENCE WITHOUT BOUNDARIES</div></header>
+<main>
+  <section class="intro"><div class="eyebrow">YOUR CREATIVE SPACE</div><h1>MYRAVIQO hesabına hoş geldin.</h1><p>Yapay zekâ araçlarına açılan kişisel çalışma alanın.</p></section>
+  <section class="shell">
+    <div class="pitch">
+      <div><div class="eyebrow">MYRAVIQO EXPERIENCE</div><h2>Fikirlerini<br><span style="color:var(--cyan)">gerçeğe dönüştür.</span></h2><p>Projelerini tek bir yerde yönet. Üretim araçlarına, çalışma alanına ve hesap ayarlarına kolayca ulaş.</p></div>
+      <div class="features"><div class="feature"><span class="dot"></span> Kişisel çalışma alanı</div><div class="feature"><span class="dot"></span> Fotoğraf ve video üretim merkezi</div><div class="feature"><span class="dot"></span> Projelerin için tek merkez</div></div>
+      <div class="tag">INTELLIGENCE WITHOUT BOUNDARIES.</div>
+    </div>
+    <div class="formarea">
+      <div class="tabs"><button id="loginTab" class="active" type="button">Giriş yap</button><button id="registerTab" type="button">Kayıt ol</button></div>
+      <form id="loginForm"><h3>Tekrar hoş geldin</h3><p class="sub">Devam etmek için hesabına giriş yap.</p>
+        <div class="field"><label>E-posta adresi</label><input id="loginEmail" type="email" autocomplete="email" placeholder="ornek@mail.com" required></div>
+        <div class="field"><label>Şifre</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Şifren" required></div>
+        <button class="primary" type="submit">Hesabıma giriş yap</button>
+      </form>
+      <form id="registerForm" class="hidden"><h3>Hesabını oluştur</h3><p class="sub">MYRAVIQO dünyasına ilk adımını at.</p>
+        <div class="field"><label>Ad soyad</label><input id="registerName" type="text" autocomplete="name" placeholder="Adın soyadın" required></div>
+        <div class="field"><label>E-posta adresi</label><input id="registerEmail" type="email" autocomplete="email" placeholder="ornek@mail.com" required></div>
+        <div class="field"><label>Şifre</label><input id="registerPassword" type="password" minlength="8" autocomplete="new-password" placeholder="En az 8 karakter" required></div>
+        <button class="primary" type="submit">Ücretsiz hesap oluştur</button>
+      </form>
+      <div class="notice" id="notice" aria-live="polite"></div>
+      <div class="fine">Güvenli bağlantı Supabase Auth ile sağlanır. Şifren hiçbir zaman bu site tarafından görüntülenmez.</div>
+    </div>
+  </section>
+</main>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+// Publishable key tarayıcıda kullanılmak üzere tasarlanmıştır. service_role anahtarını buraya koyma.
+const SUPABASE_URL = 'https://hjacpfxhmqyhwmrpfibz.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_birnnFxvNKHXZcpl2TskaA_vOOzwG71';
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const DASHBOARD_URL = new URL('MYRAVIQO_hesap_paneli_v3.html', window.location.href).href;
+
+const loginTab=document.getElementById('loginTab');
+const registerTab=document.getElementById('registerTab');
+const loginForm=document.getElementById('loginForm');
+const registerForm=document.getElementById('registerForm');
+const notice=document.getElementById('notice');
+const loginButton=loginForm.querySelector('button[type="submit"]');
+const registerButton=registerForm.querySelector('button[type="submit"]');
+
+function show(which){
+  const isLogin=which==='login';
+  loginForm.classList.toggle('hidden',!isLogin);
+  registerForm.classList.toggle('hidden',isLogin);
+  loginTab.classList.toggle('active',isLogin);
+  registerTab.classList.toggle('active',!isLogin);
+  notice.textContent='';
+  notice.style.color='#8fe9f4';
+}
+function showMessage(message,isError=false){
+  notice.textContent=message;
+  notice.style.color=isError?'#ff9c9c':'#8fe9f4';
+}
+function setBusy(button,busy,label){
+  button.disabled=busy;
+  button.style.opacity=busy?'.65':'1';
+  button.textContent=busy?'Lütfen bekle…':label;
+}
+loginTab.addEventListener('click',()=>show('login'));
+registerTab.addEventListener('click',()=>show('register'));
+
+// Daha önce giriş yapılmışsa doğrudan panele geç.
+const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+if(sessionError) showMessage('Oturum kontrol edilemedi: '+sessionError.message,true);
+else if(sessionData.session) window.location.replace(DASHBOARD_URL);
+
+loginForm.addEventListener('submit',async(event)=>{
+  event.preventDefault();
+  showMessage('Giriş kontrol ediliyor…');
+  setBusy(loginButton,true,'Hesabıma giriş yap');
+  const email=document.getElementById('loginEmail').value.trim();
+  const password=document.getElementById('loginPassword').value;
+  const {error}=await supabase.auth.signInWithPassword({email,password});
+  setBusy(loginButton,false,'Hesabıma giriş yap');
+  if(error){showMessage(error.message,true);return;}
+  window.location.assign(DASHBOARD_URL);
+});
+
+registerForm.addEventListener('submit',async(event)=>{
+  event.preventDefault();
+  showMessage('Hesabın oluşturuluyor…');
+  setBusy(registerButton,true,'Ücretsiz hesap oluştur');
+  const fullName=document.getElementById('registerName').value.trim();
+  const email=document.getElementById('registerEmail').value.trim();
+  const password=document.getElementById('registerPassword').value;
+  const {data,error}=await supabase.auth.signUp({
+    email,
+    password,
+    options:{
+      data:{full_name:fullName},
+      emailRedirectTo:DASHBOARD_URL
+    }
+  });
+  setBusy(registerButton,false,'Ücretsiz hesap oluştur');
+  if(error){showMessage(error.message,true);return;}
+  if(data.session){
+    showMessage('Hesabın oluşturuldu. Panele yönlendiriliyorsun…');
+    window.location.assign(DASHBOARD_URL);
+  }else{
+    showMessage('Kayıt başarılı! E-posta adresine gönderilen doğrulama bağlantısına tıkla. Ardından buradan giriş yapabilirsin.');
+  }
+});
+</script>
+</body></html>
