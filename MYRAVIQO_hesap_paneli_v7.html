@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070c16">
+<title>MYRAVIQO | Kontrol Paneli V7</title>
+<style>
+:root{--bg:#070c16;--side:#0b1422;--card:#101c2d;--line:#20344c;--cyan:#43e6dc;--blue:#438dff;--text:#edf5ff;--muted:#91a4bd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif}
+.layout{min-height:100vh;display:grid;grid-template-columns:245px 1fr}
+aside{background:linear-gradient(180deg,#0c1727,#09111e);border-right:1px solid var(--line);padding:26px 17px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:11px;padding:0 10px 32px;font-weight:800;letter-spacing:2.5px}
+.navlabel{font-size:10px;letter-spacing:2px;color:#657c98;padding:0 12px;margin:10px 0}
+.nav a{display:flex;gap:12px;align-items:center;padding:12px;border-radius:9px;color:#a9bbd0;text-decoration:none;font-size:13px;margin:4px 0}
+.nav a.active,.nav a:hover{background:#172b42;color:#fff}
+.nav a.active{box-shadow:inset 2px 0 var(--cyan)}
+.ico{width:20px;text-align:center;color:var(--cyan);font-size:16px}
+.sidebottom{margin-top:auto;border-top:1px solid var(--line);padding:18px 10px 0;color:var(--muted);font-size:11px;line-height:1.6}
+main{padding:30px 4.2%;max-width:1500px;width:100%;margin:auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:38px}
+.crumb{font-size:12px;color:var(--muted)}
+.user{display:flex;align-items:center;gap:11px;font-size:13px}
+.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#43e6dc,#438dff);color:#06111e;font-weight:800}
+.welcome{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}
+.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:3px}
+.welcome h1{font-size:clamp(27px,4vw,38px);margin:10px 0 8px}
+.welcome p{color:var(--muted);margin:0;font-size:14px}
+.date{color:var(--muted);font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:25px}
+.stat,.panel,.quick{background:linear-gradient(145deg,#122137,#0d1726);border:1px solid var(--line);border-radius:15px}
+.stat{padding:20px}
+.stathead{font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
+.statnum{font-size:25px;font-weight:750;margin:13px 0 5px}
+.statfoot{font-size:11px;color:#7e94ae}
+.glow{color:var(--cyan)}
+.sectiontitle{font-size:17px;margin:30px 0 15px}
+.quickgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.quick{padding:22px;min-height:175px;transition:.2s}
+.quick:hover{border-color:#3d91b2;transform:translateY(-2px)}
+.quickicon{width:39px;height:39px;border-radius:11px;background:#17334a;display:grid;place-items:center;color:var(--cyan);font-size:20px;margin-bottom:17px}
+.quick h3{font-size:15px;margin:0 0 8px}
+.quick p{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 15px}
+.action{color:var(--cyan);font-size:12px;text-decoration:none}
+.bottomgrid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:20px}
+.panel{padding:22px}
+.panel h3{font-size:15px;margin:0 0 16px}
+.empty{border:1px dashed #2a405a;border-radius:10px;padding:25px;text-align:center;color:var(--muted);font-size:12px;line-height:1.7}
+.status{display:flex;align-items:center;gap:9px;color:#a9bbd0;font-size:12px;margin:13px 0}
+.status i{width:7px;height:7px;background:#39d9a3;border-radius:50%;box-shadow:0 0 9px #39d9a3}
+.logout{border:1px solid #29415d;background:#101c2d;color:#b9ccdf;border-radius:9px;padding:9px 12px;font-size:12px;cursor:pointer}
+.logout:hover{border-color:var(--cyan);color:white}
+.profilebox{margin-top:18px}
+.profileform{display:grid;grid-template-columns:1fr auto;gap:10px;max-width:620px}
+.profileform input{min-width:0;background:#091523;border:1px solid #29415d;border-radius:9px;padding:12px;color:var(--text);font:inherit;font-size:13px;outline:none}
+.profileform input:focus{border-color:var(--cyan)}
+.saveprofile{border:0;border-radius:9px;padding:0 16px;background:linear-gradient(110deg,#43e6dc,#438dff);color:#06111e;font-weight:700;cursor:pointer}
+.saveprofile:disabled{opacity:.55;cursor:wait}
+.profilehint{font-size:11px;color:var(--muted);margin:10px 0 0;min-height:16px;line-height:1.5}
+.topuser{display:flex;align-items:center;gap:12px}
+footer{text-align:center;color:#536983;font-size:10px;padding:35px 0 10px;letter-spacing:1px}
+
+.project-panel{margin-top:22px}
+.project-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:18px}
+.project-head h2{font-size:18px;margin:0 0 6px}
+.project-head p{color:var(--muted);font-size:12px;margin:0;line-height:1.6}
+.project-count{white-space:nowrap;border:1px solid #2b526b;background:#102b3b;color:var(--cyan);border-radius:999px;padding:7px 11px;font-size:11px}
+.project-form{display:grid;grid-template-columns:1fr 190px;gap:12px;margin-bottom:12px}
+.project-form input,.project-form select,.project-form textarea{width:100%;min-width:0;background:#091523;border:1px solid #29415d;border-radius:9px;padding:12px;color:var(--text);font:inherit;font-size:13px;outline:none}
+.project-form input:focus,.project-form select:focus,.project-form textarea:focus{border-color:var(--cyan)}
+.project-form select{color-scheme:dark}
+.project-form textarea{grid-column:1/-1;min-height:88px;resize:vertical}
+.project-form-actions{grid-column:1/-1;display:flex;gap:9px;align-items:center}
+.project-save,.project-cancel,.project-edit,.project-delete{border-radius:9px;padding:10px 14px;font-size:12px;font-weight:700;cursor:pointer}
+.project-save{border:0;background:linear-gradient(110deg,#43e6dc,#438dff);color:#06111e}
+.project-cancel,.project-edit,.project-delete{border:1px solid #29415d;background:#101c2d;color:#b9ccdf}
+.project-delete{border-color:#65404b;color:#ffb6bd}
+.project-save:disabled,.project-cancel:disabled,.project-edit:disabled,.project-delete:disabled{opacity:.55;cursor:wait}
+.project-message{min-height:18px;margin:9px 0 16px;color:var(--muted);font-size:11px;line-height:1.5}
+.project-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.project-card{min-width:0;border:1px solid #243a53;background:#0b1727;border-radius:12px;padding:16px}
+.project-card-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.project-card h3{font-size:14px;margin:0 0 7px;overflow-wrap:anywhere}
+.project-category{font-size:10px;color:var(--cyan);border:1px solid #285367;background:#102c3a;border-radius:999px;padding:4px 8px;white-space:nowrap}
+.project-description{font-size:12px;color:var(--muted);line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;margin:5px 0 14px}
+.project-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #20344c;padding-top:11px;color:#7188a3;font-size:10px}
+.project-actions{display:flex;gap:7px;flex-shrink:0}
+.project-edit,.project-delete{padding:7px 9px;font-size:10px}
+.project-empty{grid-column:1/-1;border:1px dashed #2a405a;border-radius:10px;padding:25px;text-align:center;color:var(--muted);font-size:12px;line-height:1.7}
+.project-notice{border:1px solid #725c35;background:#2a2415;color:#f3d99c;border-radius:10px;padding:12px;font-size:11px;line-height:1.6;margin-top:12px}
+@media(max-width:700px){.project-list{grid-template-columns:1fr}.project-form{grid-template-columns:1fr}.project-form textarea,.project-form-actions{grid-column:1}}
+
+
+.studio-panel{margin-top:22px;scroll-margin-top:22px}
+.studio-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:16px}
+.studio-head h2{font-size:18px;margin:0 0 6px}
+.studio-head p{font-size:12px;color:var(--muted);margin:0;line-height:1.6}
+.studio-badge{white-space:nowrap;border:1px solid #725c35;background:#2a2415;color:#f3d99c;border-radius:999px;padding:7px 11px;font-size:10px}
+.studio-notice{border:1px solid #725c35;background:#211d16;color:#e8d6a9;border-radius:10px;padding:12px 14px;font-size:11px;line-height:1.65;margin-bottom:18px}
+.studio-form{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.studio-field{min-width:0;display:flex;flex-direction:column;gap:7px}
+.studio-field[hidden]{display:none}
+.studio-field.full{grid-column:1/-1}
+.studio-field label{font-size:11px;color:#b5c7dc}
+.studio-field input,.studio-field select,.studio-field textarea{width:100%;min-width:0;background:#091523;border:1px solid #29415d;border-radius:9px;padding:11px 12px;color:var(--text);font:inherit;font-size:12px;outline:none}
+.studio-field input:focus,.studio-field select:focus,.studio-field textarea:focus{border-color:var(--cyan)}
+.studio-field select{color-scheme:dark}
+.studio-field textarea{min-height:112px;resize:vertical;line-height:1.6}
+.studio-field textarea.compact{min-height:68px}
+.studio-help{font-size:10px;color:#7890aa;line-height:1.5}
+.studio-actions{grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.studio-save{border:0;border-radius:9px;padding:11px 16px;background:linear-gradient(110deg,#43e6dc,#438dff);color:#06111e;font-size:12px;font-weight:800;cursor:pointer}
+.studio-save:disabled{opacity:.55;cursor:wait}
+.studio-message{min-height:18px;margin:0;color:var(--muted);font-size:11px;line-height:1.5}
+.studio-preview{display:none;border:1px dashed #29415d;border-radius:10px;padding:10px;background:#091523}
+.studio-preview.visible{display:flex;align-items:center;gap:12px}
+.studio-preview img{width:76px;height:76px;object-fit:cover;border-radius:8px;border:1px solid #29415d}
+.studio-preview span{font-size:11px;color:#a9bbd0;overflow-wrap:anywhere}
+.generation-history{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+.generation-history h3{font-size:14px;margin:0 0 12px}
+.generation-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.generation-card{min-width:0;border:1px solid #243a53;background:#0b1727;border-radius:11px;padding:13px}
+.generation-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:9px}
+.generation-mode{font-size:10px;color:var(--cyan)}
+.generation-status{font-size:10px;border:1px solid #725c35;background:#2a2415;color:#f3d99c;border-radius:999px;padding:4px 8px}
+.generation-prompt{font-size:11px;color:#c2d0df;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 10px}
+.generation-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#7188a3;font-size:10px;border-top:1px solid #20344c;padding-top:9px}
+.generation-delete{border:1px solid #65404b;background:#101c2d;color:#ffb6bd;border-radius:7px;padding:6px 8px;font-size:10px;cursor:pointer}
+.generation-delete:disabled{opacity:.55;cursor:wait}
+.generation-empty{grid-column:1/-1;border:1px dashed #2a405a;border-radius:10px;padding:21px;text-align:center;color:var(--muted);font-size:11px;line-height:1.6}
+@media(max-width:700px){.studio-form{grid-template-columns:1fr}.studio-field.full,.studio-actions{grid-column:1}.generation-list{grid-template-columns:1fr}.studio-head{flex-direction:column}}
+
+@media(max-width:850px){.layout{grid-template-columns:75px 1fr}aside{padding:22px 10px}.brand{padding:0 10px 30px}.brand span:last-child,.navlabel,.nav a .label,.sidebottom{display:none}.nav a{justify-content:center;padding:13px}.stats,.quickgrid{grid-template-columns:1fr 1fr}.bottomgrid{grid-template-columns:1fr}}
+@media(max-width:560px){main{padding:22px 16px}.welcome{align-items:start;flex-direction:column}.date{display:none}.stats,.quickgrid{grid-template-columns:1fr}.topbar{margin-bottom:28px}.user .username{display:none}.stat{padding:17px}.profileform{grid-template-columns:1fr}.saveprofile{padding:12px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand">
+    <svg width="34" height="34" viewBox="0 0 120 120" aria-hidden="true" style="filter:drop-shadow(0 0 8px rgba(67,142,255,.55))">
+      <g fill="none" stroke="#43e6dc" stroke-width="5">
+        <ellipse cx="60" cy="60" rx="52" ry="16" transform="rotate(-30 60 60)"/>
+        <ellipse cx="60" cy="60" rx="52" ry="16" transform="rotate(30 60 60)"/>
+      </g>
+      <circle cx="60" cy="60" r="9" fill="#eaffff"/>
+    </svg>
+    <span>MYRAVIQO</span>
+  </div>
+  <div class="navlabel">ÇALIŞMA ALANI</div>
+  <nav class="nav">
+    <a class="active" href="#overview"><span class="ico">⌂</span><span class="label">Genel Bakış</span></a>
+    <a href="#projects"><span class="ico">▣</span><span class="label">Projelerim</span></a>
+    <a href="#studio"><span class="ico">✧</span><span class="label">AI Studio</span></a>
+    <a href="#tools"><span class="ico">◈</span><span class="label">Araçlar</span></a>
+  </nav>
+  <div class="navlabel" style="margin-top:28px">HESAP</div>
+  <nav class="nav">
+    <a href="#profile"><span class="ico">◎</span><span class="label">Profilim</span></a>
+    <a href="#settings"><span class="ico">⚙</span><span class="label">Ayarlar</span></a>
+  </nav>
+  <div class="sidebottom">MYRAVIQO<br>Intelligence Without Boundaries.</div>
+</aside>
+<main id="overview">
+  <div class="topbar">
+    <div class="crumb">Çalışma Alanı&nbsp; / &nbsp;Genel Bakış</div>
+    <div class="topuser">
+      <div class="user"><div class="avatar" id="avatar">M</div><span class="username" id="username">Hesap yükleniyor…</span></div>
+      <button class="logout" id="logoutButton" type="button">Çıkış yap</button>
+    </div>
+  </div>
+  <section class="welcome">
+    <div><div class="eyebrow">KİŞİSEL KONTROL MERKEZİ</div><h1 id="welcomeTitle">Hoş geldin! 👋</h1><p>Yaratıcılığını serbest bırak. Bir sonraki fikrin burada başlayabilir.</p></div>
+    <div class="date">MYRAVIQO WORKSPACE</div>
+  </section>
+  <section class="stats">
+    <div class="stat"><div class="stathead">Toplam Proje <span class="glow">▣</span></div><div class="statnum" id="totalProjectStat">0</div><div class="statfoot" id="totalProjectFoot">Henüz proje oluşturulmadı</div></div>
+    <div class="stat"><div class="stathead">Üretimler <span class="glow">✧</span></div><div class="statnum" id="generationStat">0</div><div class="statfoot" id="generationStatFoot">Henüz taslak oluşturulmadı</div></div>
+    <div class="stat"><div class="stathead">Hesap Durumu <span class="glow">◉</span></div><div class="statnum" style="font-size:21px">Aktif</div><div class="statfoot" id="accountEmail">Oturum doğrulanıyor…</div></div>
+  </section>
+  <h2 class="sectiontitle" id="quickAccess">Hızlı Erişim</h2>
+  <section class="quickgrid">
+    <article class="quick"><div class="quickicon">✧</div><h3>AI Studio</h3><p>Yapay zekâ destekli yaratıcı üretim alanına göz at.</p><a class="action" href="#studio">Yakında kullanılabilir →</a></article>
+    <article class="quick"><div class="quickicon">▣</div><h3>Projelerim</h3><p>Fikirlerini ve üzerinde çalıştığın projeleri tek yerde düzenle.</p><a class="action" href="#projects">Projelerimi aç →</a></article>
+    <article class="quick" id="tools"><div class="quickicon">◈</div><h3>Akıllı Araçlar</h3><p>Üretkenlik araçları için hazırlanan alanı keşfet.</p><a class="action" href="#tools">Araçları keşfet →</a></article>
+  </section>
+  <section class="panel project-panel" id="projects">
+    <div class="project-head">
+      <div><h2>Projelerim</h2><p>Fikirlerini burada kaydet, düzenle ve kişisel çalışma alanında yönet.</p></div>
+      <span class="project-count" id="projectCount">0 proje</span>
+    </div>
+    <form id="projectForm" class="project-form">
+      <input id="projectTitle" type="text" maxlength="80" placeholder="Proje adı (ör. İlk video fikrim)" aria-label="Proje adı" required>
+      <select id="projectCategory" aria-label="Proje türü">
+        <option value="Genel">Genel</option>
+        <option value="Video">Video</option>
+        <option value="Görsel">Görsel</option>
+        <option value="Metin">Metin</option>
+      </select>
+      <textarea id="projectDescription" maxlength="1000" placeholder="Projenin kısa açıklaması (isteğe bağlı)" aria-label="Proje açıklaması"></textarea>
+      <div class="project-form-actions">
+        <button class="project-save" id="saveProjectButton" type="submit">Proje oluştur</button>
+        <button class="project-cancel" id="cancelProjectEdit" type="button" hidden>Vazgeç</button>
+      </div>
+    </form>
+    <p class="project-message" id="projectMessage" role="status" aria-live="polite">Projeler yükleniyor…</p>
+    <div class="project-list" id="projectList" aria-live="polite"><div class="project-empty">Projelerin yükleniyor…</div></div>
+  </section>
+  <section class="panel studio-panel" id="studio">
+    <div class="studio-head">
+      <div><h2>MYRAVIQO AI Studio</h2><p>Fikirlerini üretim taslaklarına dönüştür ve çalışma alanında sakla.</p></div>
+      <span class="studio-badge">İlk sürüm · Taslak modu</span>
+    </div>
+    <div class="studio-notice"><strong>Şeffaf bilgi:</strong> Bu sürüm henüz video veya görsel üretmez. Üretim sağlayıcısı/API bağlantısı kurulana kadar burada hazırladığın istemleri ve ayarları Supabase hesabında taslak olarak saklayabilirsin. API anahtarı bu HTML dosyasına konulmayacak.</div>
+    <form id="studioForm" class="studio-form">
+      <div class="studio-field">
+        <label for="generationMode">Üretim türü</label>
+        <select id="generationMode">
+          <option value="text_to_video">Metinden video</option>
+          <option value="image_to_video">Görselden video</option>
+          <option value="text_to_image">Metinden görsel</option>
+        </select>
+      </div>
+      <div class="studio-field">
+        <label for="generationProject">Bağlı proje</label>
+        <select id="generationProject"><option value="">Bağımsız taslak</option></select>
+      </div>
+      <div class="studio-field full">
+        <label for="generationPrompt">İstem / Prompt</label>
+        <textarea id="generationPrompt" maxlength="2000" placeholder="Nasıl bir video veya görsel üretmek istiyorsun? Sahneyi, özneyi, hareketi, ortamı ve görsel tarzı ayrıntılı anlat…" required></textarea>
+        <span class="studio-help">En fazla 2.000 karakter. İstemini Türkçe veya İngilizce yazabilirsin.</span>
+      </div>
+      <div class="studio-field full">
+        <label for="generationNegativePrompt">İstenmeyen öğeler (isteğe bağlı)</label>
+        <textarea id="generationNegativePrompt" class="compact" maxlength="1000" placeholder="Örn. bulanıklık, bozuk anatomi, altyazı, logo…"></textarea>
+      </div>
+      <div class="studio-field">
+        <label for="generationAspect">En-boy oranı</label>
+        <select id="generationAspect">
+          <option value="16:9">16:9 · Yatay</option>
+          <option value="9:16">9:16 · Dikey</option>
+          <option value="1:1">1:1 · Kare</option>
+        </select>
+      </div>
+      <div class="studio-field" id="durationField">
+        <label for="generationDuration">Video süresi</label>
+        <select id="generationDuration">
+          <option value="5">5 saniye</option>
+          <option value="8">8 saniye</option>
+          <option value="10">10 saniye</option>
+        </select>
+      </div>
+      <div class="studio-field full" id="sourceImageField" hidden>
+        <label for="sourceImage">Referans görseli</label>
+        <input id="sourceImage" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+        <span class="studio-help">En fazla 10 MB. Şimdilik yalnızca bu tarayıcıda önizlenir; dosya sunucuya yüklenmez ve taslakta yalnızca dosya adı saklanır.</span>
+        <div class="studio-preview" id="sourceImagePreview"><img id="sourceImageThumb" alt="Seçilen görselin önizlemesi"><span id="sourceImageName"></span></div>
+      </div>
+      <div class="studio-actions">
+        <button class="studio-save" id="saveGenerationButton" type="submit">Taslağı kaydet</button>
+        <p class="studio-message" id="studioMessage" role="status" aria-live="polite">AI Studio taslak alanı hazır.</p>
+      </div>
+    </form>
+    <div class="generation-history">
+      <h3>Üretim taslaklarım</h3>
+      <div class="generation-list" id="generationList" aria-live="polite"><div class="generation-empty">Taslakların yükleniyor…</div></div>
+    </div>
+  </section>
+  <section class="bottomgrid">
+    <div class="panel" id="workspaceStatus"><h3>Çalışma Alanı Durumu</h3><div class="status"><i></i> Kullanıcı oturumu Supabase ile doğrulanıyor</div><div class="status"><i></i> Proje kayıtları kişisel hesapla sınırlandırılıyor</div><div class="status"><i></i> Mobil uyumlu çalışma alanı hazır</div><div class="status"><i></i> AI Studio taslak alanı etkin</div></div>
+    <div class="panel"><h3>Sonraki Geliştirme</h3><div class="empty">AI Studio taslak alanı hazır. Gerçek üretim bağlantısı, ücretsiz ve güvenli servis seçenekleri doğrulandıktan sonra eklenecek.</div></div>
+  </section>
+  <section class="bottomgrid profilebox">
+    <div class="panel" id="profile">
+      <h3>Profil Bilgilerim</h3>
+      <form id="profileForm" class="profileform">
+        <input id="profileName" type="text" maxlength="80" autocomplete="name" aria-label="Ad soyad" placeholder="Ad soyad" required>
+        <button class="saveprofile" id="saveProfileButton" type="submit">Değişiklikleri kaydet</button>
+      </form>
+      <p class="profilehint" id="profileMessage" role="status" aria-live="polite">Profil bilgilerin yükleniyor…</p>
+    </div>
+    <div class="panel" id="settings">
+      <h3>Hesap Ayarları</h3>
+      <div class="status"><i></i> Hesap e-posta adresi Supabase Auth üzerinden yönetiliyor.</div>
+      <div class="status"><i></i> Profil adı güvenli kullanıcı metadata alanında saklanıyor.</div>
+      <p class="profilehint">E-posta ve şifre işlemleri için sonraki geliştirme aşamasında ayrı bir ayar alanı ekleyeceğiz.</p>
+    </div>
+  </section>
+  <footer>MYRAVIQO © 2026 · INTELLIGENCE WITHOUT BOUNDARIES</footer>
+</main>
+</div>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL = 'https://hjacpfxhmqyhwmrpfibz.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_birnnFxvNKHXZcpl2TskaA_vOOzwG71';
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const LOGIN_URL = new URL('MYRAVIQO_hesap_paneli_v3_giris.html', window.location.href).href;
+const PROJECT_TABLE = 'myraviqo_projects';
+const GENERATION_TABLE = 'myraviqo_generations';
+
+const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+
+if (sessionError || !sessionData.session) {
+  if (sessionError) console.error('Supabase oturum kontrolü başarısız:', sessionError);
+  window.location.replace(LOGIN_URL);
+} else {
+  const user = sessionData.session.user;
+  const nameInput = document.getElementById('profileName');
+  const profileMessage = document.getElementById('profileMessage');
+  const profileForm = document.getElementById('profileForm');
+  const saveProfileButton = document.getElementById('saveProfileButton');
+  const logoutButton = document.getElementById('logoutButton');
+
+  const studioForm = document.getElementById('studioForm');
+  const generationMode = document.getElementById('generationMode');
+  const generationProject = document.getElementById('generationProject');
+  const generationPrompt = document.getElementById('generationPrompt');
+  const generationNegativePrompt = document.getElementById('generationNegativePrompt');
+  const generationAspect = document.getElementById('generationAspect');
+  const generationDuration = document.getElementById('generationDuration');
+  const durationField = document.getElementById('durationField');
+  const sourceImageField = document.getElementById('sourceImageField');
+  const sourceImage = document.getElementById('sourceImage');
+  const sourceImagePreview = document.getElementById('sourceImagePreview');
+  const sourceImageThumb = document.getElementById('sourceImageThumb');
+  const sourceImageName = document.getElementById('sourceImageName');
+  const saveGenerationButton = document.getElementById('saveGenerationButton');
+  const studioMessage = document.getElementById('studioMessage');
+  const generationList = document.getElementById('generationList');
+  let sourceImageObjectUrl = null;
+
+  const projectForm = document.getElementById('projectForm');
+  const projectTitle = document.getElementById('projectTitle');
+  const projectCategory = document.getElementById('projectCategory');
+  const projectDescription = document.getElementById('projectDescription');
+  const projectList = document.getElementById('projectList');
+  const projectMessage = document.getElementById('projectMessage');
+  const saveProjectButton = document.getElementById('saveProjectButton');
+  const cancelProjectEdit = document.getElementById('cancelProjectEdit');
+  let editingProjectId = null;
+
+  function displayName(name) {
+    const cleanName = (name || '').trim() || 'Kullanıcı';
+    document.getElementById('username').textContent = cleanName;
+    document.getElementById('avatar').textContent = cleanName.charAt(0).toLocaleUpperCase('tr-TR');
+    document.getElementById('welcomeTitle').textContent = `Hoş geldin, ${cleanName}! 👋`;
+    return cleanName;
+  }
+
+  const currentName = user.user_metadata?.full_name || user.email?.split('@')[0] || 'Kullanıcı';
+  nameInput.value = displayName(currentName);
+  document.getElementById('accountEmail').textContent = user.email || 'E-posta bilgisi yok';
+  profileMessage.textContent = 'Profil bilgilerin Supabase hesabından yüklendi.';
+
+  profileForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const newName = nameInput.value.trim();
+    if (!newName) {
+      profileMessage.textContent = 'Lütfen geçerli bir ad soyad gir.';
+      return;
+    }
+    saveProfileButton.disabled = true;
+    saveProfileButton.textContent = 'Kaydediliyor…';
+    profileMessage.textContent = 'Profil bilgilerin kaydediliyor…';
+    try {
+      const { data, error } = await supabase.auth.updateUser({ data: { full_name: newName } });
+      if (error) {
+        profileMessage.textContent = 'Kaydedilemedi: ' + error.message;
+        return;
+      }
+      const savedName = data.user?.user_metadata?.full_name || newName;
+      nameInput.value = displayName(savedName);
+      profileMessage.textContent = 'Profil adın başarıyla kaydedildi.';
+    } catch (error) {
+      console.error('Profil güncelleme hatası:', error);
+      profileMessage.textContent = 'Bağlantı hatası oluştu. İnternet bağlantını kontrol edip tekrar dene.';
+    } finally {
+      saveProfileButton.disabled = false;
+      saveProfileButton.textContent = 'Değişiklikleri kaydet';
+    }
+  });
+
+  function setProjectMessage(message, isError = false) {
+    projectMessage.textContent = message;
+    projectMessage.style.color = isError ? '#ffb6bd' : 'var(--muted)';
+  }
+
+  function resetProjectForm() {
+    editingProjectId = null;
+    projectForm.reset();
+    saveProjectButton.textContent = 'Proje oluştur';
+    cancelProjectEdit.hidden = true;
+  }
+
+  function updateProjectCount(count) {
+    document.getElementById('projectCount').textContent = `${count} proje`;
+    document.getElementById('totalProjectStat').textContent = String(count);
+    document.getElementById('totalProjectFoot').textContent = count === 1 ? '1 proje çalışma alanında' : `${count} proje çalışma alanında`;
+  }
+
+  function formatDate(value) {
+    if (!value) return 'Tarih bilgisi yok';
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return 'Tarih bilgisi yok';
+    return new Intl.DateTimeFormat('tr-TR', { day: '2-digit', month: 'short', year: 'numeric' }).format(date);
+  }
+
+  function makeProjectCard(project) {
+    const card = document.createElement('article');
+    card.className = 'project-card';
+
+    const top = document.createElement('div');
+    top.className = 'project-card-top';
+    const titleWrap = document.createElement('div');
+    const title = document.createElement('h3');
+    title.textContent = project.title;
+    const category = document.createElement('span');
+    category.className = 'project-category';
+    category.textContent = project.category || 'Genel';
+    titleWrap.append(title);
+    top.append(titleWrap, category);
+
+    const description = document.createElement('p');
+    description.className = 'project-description';
+    description.textContent = project.description || 'Bu proje için henüz açıklama eklenmedi.';
+
+    const meta = document.createElement('div');
+    meta.className = 'project-meta';
+    const date = document.createElement('span');
+    date.textContent = `Oluşturulma: ${formatDate(project.created_at)}`;
+
+    const actions = document.createElement('div');
+    actions.className = 'project-actions';
+    const editButton = document.createElement('button');
+    editButton.type = 'button';
+    editButton.className = 'project-edit';
+    editButton.textContent = 'Düzenle';
+    editButton.addEventListener('click', () => {
+      editingProjectId = project.id;
+      projectTitle.value = project.title || '';
+      projectCategory.value = project.category || 'Genel';
+      projectDescription.value = project.description || '';
+      saveProjectButton.textContent = 'Değişiklikleri kaydet';
+      cancelProjectEdit.hidden = false;
+      setProjectMessage('Proje düzenleme modunda. Değişikliklerini kaydedebilirsin.');
+      projectTitle.focus();
+      document.getElementById('projects').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    const deleteButton = document.createElement('button');
+    deleteButton.type = 'button';
+    deleteButton.className = 'project-delete';
+    deleteButton.textContent = 'Sil';
+    deleteButton.addEventListener('click', async () => {
+      if (!window.confirm(`“${project.title}” projesini silmek istiyor musun?`)) return;
+      deleteButton.disabled = true;
+      try {
+        const { error } = await supabase.from(PROJECT_TABLE).delete().eq('id', project.id);
+        if (error) {
+          setProjectMessage('Proje silinemedi: ' + error.message, true);
+          deleteButton.disabled = false;
+          return;
+        }
+        if (editingProjectId === project.id) resetProjectForm();
+        setProjectMessage('Proje başarıyla silindi.');
+        await loadProjects();
+      } catch (error) {
+        console.error('Proje silme hatası:', error);
+        setProjectMessage('Bağlantı sorunu nedeniyle proje silinemedi.', true);
+        deleteButton.disabled = false;
+      }
+    });
+
+    actions.append(editButton, deleteButton);
+    meta.append(date, actions);
+    card.append(top, description, meta);
+    return card;
+  }
+
+  function populateGenerationProjects(projects) {
+    const currentValue = generationProject.value;
+    generationProject.replaceChildren();
+    const standalone = document.createElement('option');
+    standalone.value = '';
+    standalone.textContent = 'Bağımsız taslak';
+    generationProject.append(standalone);
+    (projects || []).forEach((project) => {
+      const option = document.createElement('option');
+      option.value = project.id;
+      option.textContent = project.title;
+      generationProject.append(option);
+    });
+    if ([...generationProject.options].some((option) => option.value === currentValue)) {
+      generationProject.value = currentValue;
+    }
+  }
+
+  async function loadProjects() {
+    projectList.replaceChildren();
+    const loading = document.createElement('div');
+    loading.className = 'project-empty';
+    loading.textContent = 'Projelerin yükleniyor…';
+    projectList.append(loading);
+
+    try {
+      const { data, error } = await supabase
+        .from(PROJECT_TABLE)
+        .select('id, title, description, category, created_at, updated_at')
+        .order('updated_at', { ascending: false });
+
+      if (error) {
+        populateGenerationProjects([]);
+        updateProjectCount(0);
+        projectList.replaceChildren();
+        const empty = document.createElement('div');
+        empty.className = 'project-empty';
+        empty.textContent = 'Proje kayıtları şu anda alınamadı. Aşağıdaki veritabanı kurulum adımını tamamladıktan sonra tekrar dene.';
+        projectList.append(empty);
+        setProjectMessage('Proje tablosu henüz kurulmamış olabilir. MYRAVIQO_v6_supabase.sql dosyasındaki SQL kodunu Supabase SQL Editor bölümünde bir kez çalıştır. Ayrıntı: ' + error.message, true);
+        console.error('Proje listesi yükleme hatası:', error);
+        return;
+      }
+
+      const projects = data || [];
+      populateGenerationProjects(projects);
+      updateProjectCount(projects.length);
+      projectList.replaceChildren();
+      if (projects.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'project-empty';
+        empty.textContent = 'Henüz proje oluşturmadın. İlk fikrini yukarıdaki formdan kaydedebilirsin.';
+        projectList.append(empty);
+        setProjectMessage('Proje alanın hazır. İlk projenle başlayabilirsin.');
+        return;
+      }
+      projects.forEach((project) => projectList.append(makeProjectCard(project)));
+      setProjectMessage(`${projects.length} projen başarıyla yüklendi.`);
+    } catch (error) {
+      console.error('Projeler yüklenirken bağlantı hatası:', error);
+      updateProjectCount(0);
+      projectList.replaceChildren();
+      const empty = document.createElement('div');
+      empty.className = 'project-empty';
+      empty.textContent = 'Projeler yüklenemedi. İnternet bağlantını ve Supabase proje durumunu kontrol et.';
+      projectList.append(empty);
+      setProjectMessage('Supabase bağlantısı kurulamadı. Biraz sonra tekrar deneyebilirsin.', true);
+    }
+  }
+
+  projectForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const title = projectTitle.value.trim();
+    const description = projectDescription.value.trim();
+    const category = projectCategory.value;
+    if (title.length < 2) {
+      setProjectMessage('Proje adı en az 2 karakter olmalı.', true);
+      projectTitle.focus();
+      return;
+    }
+
+    saveProjectButton.disabled = true;
+    cancelProjectEdit.disabled = true;
+    saveProjectButton.textContent = editingProjectId ? 'Kaydediliyor…' : 'Oluşturuluyor…';
+    setProjectMessage('Projen Supabase hesabına kaydediliyor…');
+
+    try {
+      let result;
+      if (editingProjectId) {
+        result = await supabase
+          .from(PROJECT_TABLE)
+          .update({ title, description, category, updated_at: new Date().toISOString() })
+          .eq('id', editingProjectId);
+      } else {
+        result = await supabase.from(PROJECT_TABLE).insert({ title, description, category });
+      }
+
+      if (result.error) {
+        setProjectMessage('Kayıt yapılamadı: ' + result.error.message, true);
+        return;
+      }
+
+      const wasEditing = Boolean(editingProjectId);
+      resetProjectForm();
+      setProjectMessage(wasEditing ? 'Proje bilgileri güncellendi.' : 'Yeni projen oluşturuldu.');
+      await loadProjects();
+    } catch (error) {
+      console.error('Proje kaydetme hatası:', error);
+      setProjectMessage('Bağlantı sorunu nedeniyle proje kaydedilemedi.', true);
+    } finally {
+      saveProjectButton.disabled = false;
+      cancelProjectEdit.disabled = false;
+      if (!editingProjectId) saveProjectButton.textContent = 'Proje oluştur';
+      else if (saveProjectButton.textContent === 'Oluşturuluyor…' || saveProjectButton.textContent === 'Kaydediliyor…') saveProjectButton.textContent = 'Değişiklikleri kaydet';
+    }
+  });
+
+  cancelProjectEdit.addEventListener('click', () => {
+    resetProjectForm();
+    setProjectMessage('Proje düzenleme iptal edildi.');
+  });
+
+  function setStudioMessage(message, isError = false) {
+    studioMessage.textContent = message;
+    studioMessage.style.color = isError ? '#ffb6bd' : 'var(--muted)';
+  }
+
+  function labelForMode(mode) {
+    return ({
+      text_to_video: 'Metinden video',
+      image_to_video: 'Görselden video',
+      text_to_image: 'Metinden görsel'
+    })[mode] || 'Üretim taslağı';
+  }
+
+  function refreshStudioMode() {
+    const isImageToVideo = generationMode.value === 'image_to_video';
+    const isVideo = generationMode.value !== 'text_to_image';
+    sourceImageField.hidden = !isImageToVideo;
+    durationField.hidden = !isVideo;
+    if (!isImageToVideo) {
+      sourceImage.value = '';
+      clearSourceImagePreview();
+    }
+  }
+
+  function clearSourceImagePreview() {
+    if (sourceImageObjectUrl) URL.revokeObjectURL(sourceImageObjectUrl);
+    sourceImageObjectUrl = null;
+    sourceImageThumb.removeAttribute('src');
+    sourceImageName.textContent = '';
+    sourceImagePreview.classList.remove('visible');
+  }
+
+  generationMode.addEventListener('change', refreshStudioMode);
+  sourceImage.addEventListener('change', () => {
+    clearSourceImagePreview();
+    const file = sourceImage.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      sourceImage.value = '';
+      setStudioMessage('Lütfen bir görsel dosyası seç.', true);
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      sourceImage.value = '';
+      setStudioMessage('Görsel en fazla 10 MB olabilir.', true);
+      return;
+    }
+    sourceImageObjectUrl = URL.createObjectURL(file);
+    sourceImageThumb.src = sourceImageObjectUrl;
+    sourceImageName.textContent = `${file.name} · ${(file.size / 1024 / 1024).toFixed(2)} MB · yalnızca yerel önizleme`;
+    sourceImagePreview.classList.add('visible');
+    setStudioMessage('Görsel tarayıcıda önizlendi. Taslağa dosyanın adı kaydedilecek; dosyanın kendisi yüklenmeyecek.');
+  });
+
+  function formatGenerationDate(value) {
+    if (!value) return 'Tarih bilgisi yok';
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return 'Tarih bilgisi yok';
+    return new Intl.DateTimeFormat('tr-TR', { day: '2-digit', month: 'short', year: 'numeric' }).format(date);
+  }
+
+  function makeGenerationCard(item) {
+    const card = document.createElement('article');
+    card.className = 'generation-card';
+    const top = document.createElement('div');
+    top.className = 'generation-top';
+    const mode = document.createElement('span');
+    mode.className = 'generation-mode';
+    mode.textContent = labelForMode(item.mode);
+    const status = document.createElement('span');
+    status.className = 'generation-status';
+    status.textContent = item.status === 'draft' ? 'Taslak' : item.status;
+    top.append(mode, status);
+
+    const prompt = document.createElement('p');
+    prompt.className = 'generation-prompt';
+    prompt.textContent = item.prompt;
+
+    const meta = document.createElement('div');
+    meta.className = 'generation-meta';
+    const details = document.createElement('span');
+    const ratio = item.aspect_ratio || '16:9';
+    const duration = item.mode === 'text_to_image' ? 'Görsel' : `${item.duration_seconds || 5} sn`;
+    details.textContent = `${ratio} · ${duration} · ${formatGenerationDate(item.created_at)}`;
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'generation-delete';
+    del.textContent = 'Taslağı sil';
+    del.addEventListener('click', async () => {
+      if (!window.confirm('Bu üretim taslağını silmek istiyor musun?')) return;
+      del.disabled = true;
+      const { error } = await supabase.from(GENERATION_TABLE).delete().eq('id', item.id);
+      if (error) {
+        setStudioMessage('Taslak silinemedi: ' + error.message, true);
+        del.disabled = false;
+        return;
+      }
+      setStudioMessage('Taslak silindi.');
+      await loadGenerationHistory();
+    });
+    meta.append(details, del);
+    card.append(top, prompt, meta);
+    return card;
+  }
+
+  async function loadGenerationHistory() {
+    generationList.replaceChildren();
+    const loading = document.createElement('div');
+    loading.className = 'generation-empty';
+    loading.textContent = 'Taslakların yükleniyor…';
+    generationList.append(loading);
+
+    const { data, error } = await supabase
+      .from(GENERATION_TABLE)
+      .select('id, mode, prompt, aspect_ratio, duration_seconds, status, created_at')
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      generationList.replaceChildren();
+      const message = document.createElement('div');
+      message.className = 'generation-empty';
+      message.textContent = 'Taslak tablosu henüz kurulmamış olabilir. MYRAVIQO_v7_supabase.sql dosyasını Supabase SQL Editor bölümünde bir kez çalıştır.';
+      generationList.append(message);
+      document.getElementById('generationStat').textContent = '—';
+      document.getElementById('generationStatFoot').textContent = 'Tablo kurulumu bekleniyor';
+      setStudioMessage('Üretim taslakları alınamadı: ' + error.message, true);
+      console.error('Üretim taslakları yüklenemedi:', error);
+      return;
+    }
+
+    const items = data || [];
+    document.getElementById('generationStat').textContent = String(items.length);
+    document.getElementById('generationStatFoot').textContent = items.length ? `${items.length} kayıtlı taslak` : 'Henüz taslak oluşturulmadı';
+    generationList.replaceChildren();
+    if (!items.length) {
+      const empty = document.createElement('div');
+      empty.className = 'generation-empty';
+      empty.textContent = 'Henüz taslak oluşturmadın. İlk fikrini yukarıdaki formdan kaydedebilirsin.';
+      generationList.append(empty);
+      return;
+    }
+    items.forEach((item) => generationList.append(makeGenerationCard(item)));
+  }
+
+  studioForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const prompt = generationPrompt.value.trim();
+    const mode = generationMode.value;
+    const file = sourceImage.files?.[0];
+    if (prompt.length < 3) {
+      setStudioMessage('İstem en az 3 karakter olmalı.', true);
+      generationPrompt.focus();
+      return;
+    }
+    if (mode === 'image_to_video' && !file) {
+      setStudioMessage('Görselden video taslağı için önce bir referans görsel seç.', true);
+      sourceImage.focus();
+      return;
+    }
+
+    saveGenerationButton.disabled = true;
+    saveGenerationButton.textContent = 'Kaydediliyor…';
+    setStudioMessage('Taslağın Supabase hesabına kaydediliyor…');
+    const payload = {
+      mode,
+      prompt,
+      negative_prompt: generationNegativePrompt.value.trim(),
+      aspect_ratio: generationAspect.value,
+      duration_seconds: mode === 'text_to_image' ? 0 : Number(generationDuration.value),
+      source_file_name: mode === 'image_to_video' && file ? file.name.slice(0, 255) : null,
+      project_id: generationProject.value || null,
+      status: 'draft'
+    };
+
+    try {
+      const { error } = await supabase.from(GENERATION_TABLE).insert(payload);
+      if (error) {
+        setStudioMessage('Taslak kaydedilemedi: ' + error.message, true);
+        return;
+      }
+      generationPrompt.value = '';
+      generationNegativePrompt.value = '';
+      sourceImage.value = '';
+      clearSourceImagePreview();
+      setStudioMessage('Taslak başarıyla kaydedildi. Gerçek üretim bağlantısı henüz etkin değil.');
+      await loadGenerationHistory();
+    } catch (error) {
+      console.error('Taslak kaydetme hatası:', error);
+      setStudioMessage('Bağlantı sorunu nedeniyle taslak kaydedilemedi.', true);
+    } finally {
+      saveGenerationButton.disabled = false;
+      saveGenerationButton.textContent = 'Taslağı kaydet';
+    }
+  });
+
+  refreshStudioMode();
+
+  logoutButton.addEventListener('click', async () => {
+    logoutButton.disabled = true;
+    logoutButton.textContent = 'Çıkış yapılıyor…';
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+      logoutButton.disabled = false;
+      logoutButton.textContent = 'Çıkış yap';
+      alert('Çıkış yapılamadı: ' + error.message);
+      return;
+    }
+    window.location.replace(LOGIN_URL);
+  });
+
+  supabase.auth.onAuthStateChange((event, newSession) => {
+    if (event === 'SIGNED_OUT' || !newSession) window.location.replace(LOGIN_URL);
+  });
+
+  await loadProjects();
+  await loadGenerationHistory();
+}
+</script>
+</body>
+</html>
