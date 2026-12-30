@@ -1,0 +1,14 @@
+MYRAVIQO PARAMEDİK ATAMA ATLASI v2
+
+GitHub deposunda iki dosya da aynı klasörde (repo kökünde) bulunmalı:
+1) MYRAVIQO_paramedik_atama_v2.html
+2) turkiye_iller.geojson
+
+GeoJSON indirme adresi:
+https://raw.githubusercontent.com/theaiagent/turkiye_iller_geojson/main/turkiye_iller.geojson
+
+İki dosyayı da GitHub deposuna yükle ve Commit changes yap.
+Sonra atlas adresi:
+https://myraviqo.github.io/MYRAVIQO_paramedik_atama_v2.html
+
+Not: Bu sürüm harita sınırlarını artık üçüncü taraf sunucudan otomatik çekmez; aynı GitHub Pages klasöründeki turkiye_iller.geojson dosyasını okur. Harita çizim kütüphanesi Leaflet CDN üzerinden yüklenir.
